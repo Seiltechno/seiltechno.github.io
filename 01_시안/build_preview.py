@@ -31,7 +31,9 @@ CATCFG["머신비전"] = {"file": "제품목록_머신비전.html", "show_empty"
    "subs": [("머신비전 Customized", "Customized Vision", "현장 조건에 맞춰 카메라·렌즈·조명·소프트웨어를 조합한 맞춤형 비전 시스템"),
             ("Smart Camera", "Smart Camera", "카메라 안에서 판독·검사까지 처리하는 스마트 카메라"),
             ("Software", "Software", "세일테크노 자체 개발 소프트웨어 — 비전 검사, 현미경 응용"),
-            ("Optical Component", "Optical Component", "산업용 렌즈, 텔레센트릭 렌즈, 조명 등 광학 부품")],
+            ("디지털 카메라", "Digital Camera", "현미경·검사 장비용 디지털 카메라 — HDMI 일체형부터 USB 3.0 고해상도 모델까지"),
+            ("렌즈", "Lens", "산업용 렌즈, 텔레센트릭 렌즈 등 영상 광학계"),
+            ("조명", "Lighting", "링·동축·백라이트 등 검사용 조명")],
    "banner_after": None}
 CATS = ["현미경", "측정 시스템", "AI 검사·측정", "머신비전", "3D·특수 센싱"]
 SUB_INFO = {}
