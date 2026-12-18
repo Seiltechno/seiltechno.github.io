@@ -85,6 +85,7 @@ CASE_CSS = """
 .cd-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:-84px;position:relative}
 .cd-fig{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(27,43,75,.16);aspect-ratio:16/9}
 .cd-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.cd-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:28px 0}.cd-gal img{width:100%;display:block;border-radius:14px;box-shadow:0 8px 20px rgba(27,43,75,.12)}
 .cd-cap{font-size:12px;color:var(--sub);margin-top:10px}
 .cd-art{padding:30px 0 10px;font-size:17px;line-height:1.85;color:#283041}
 .cd-art p{margin-bottom:1.15em}.cd-art strong{color:var(--navy)}
@@ -195,13 +196,15 @@ def build_cases(items):
         src = "" if d["seil"] else f'<div class="cd-src">이 글은 {e(d.get("maker"))}의 원문을 ㈜세일테크노가 한국어로 요약·정리한 것입니다. 사진 출처: {e(d.get("maker"))}</div>'
         cap = "" if d["seil"] or not d.get("image") else f'<div class="cd-cap">사진: {e(d.get("maker"))}</div>'
         tags = f'<span class="t-{"seil" if d["seil"] else d["type"]}">{"세일테크노 사례" if d["seil"] else TLABEL[d["type"]]}</span>' + (f'<span>{e(d["industry"])}</span>' if d.get("industry") else "") + ('<span style="background:#ffb020;color:#3a2600">작성 예시</span>' if d.get("draft") else "")
+        gal = "".join(f'<img loading="lazy" src="{img(root, g)}" alt="{e(d["title"])}">' for g in d.get("gallery") or [])
+        gal = f'<div class="cd-gal">{gal}</div>' if gal else ""
         pn = '<div class="cd-pn">' + (f'<a href="{prv["slug"]}.html"><small>← 이전 글</small>{e(prv["title"])}</a>' if prv else "<span></span>") + (f'<a class="nx" href="{nxt["slug"]}.html"><small>다음 글 →</small>{e(nxt["title"])}</a>' if nxt else "") + "</div>"
         inner = f"""<style>{CASE_CSS}</style>
 <section class="cd-head"><div class="wrap"><div class="crumb"><a href="{root}index.html">홈</a> › <a href="{root}적용사례.html">적용사례</a> › <a href="{root}적용사례.html#{'seil' if d['seil'] else d['type']}">{"세일테크노 사례" if d["seil"] else TLABEL[d["type"]]}</a></div>
 <div class="cd-tags">{tags}</div><h1>{e(d['title'])}</h1>{f'<div class="cd-en">{e(d["title_en"])}</div>' if d.get('title_en') else ''}</div></section>
 <div class="wrap"><div class="cd-wrap"><div>
 <div class="cd-fig">{case_img(root, d)}</div>{cap}
-<article class="cd-art">{md(d['body'])}</article>{src}{pn}</div>
+<article class="cd-art">{md(d['body'])}</article>{gal}{src}{pn}</div>
 <aside class="cd-side"><div class="cd-sticky">
 <div class="cd-box"><h4>사례 정보</h4><dl>{dl_}</dl></div>
 {f'<div class="cd-box"><h4>적용 제품</h4><div class="cd-prods">{prods}</div></div>' if prods else ''}
