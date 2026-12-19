@@ -120,3 +120,10 @@
   product: [lynx-evo, evocam-aura-4k]
   lang: PDF 발표 자료 · 12장 · LYNX EVO × EVOCAM HALO 선택 가이드·배율 비교·구성 옵션
   date: 2026-11-18
+
+- file: presentations/hybrid-vmm-showerhead-proposal.pdf
+  kind: presentations
+  title: 하이브리드 VMM 제안서 — 반도체 샤워헤드 홀 치수·외관 동시 검사
+  product: hybrid-mi
+  lang: PDF 발표 자료 · 17장 · 하이브리드 VMM · Hybrid HoleLink · 검증 결과 · 주요 사양
+  date: 2026-12-19

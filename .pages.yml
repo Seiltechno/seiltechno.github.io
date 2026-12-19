@@ -401,6 +401,7 @@ content:
     type: select
     options:
       values:
+      - 반도체·정밀가공
       - 전자·PCB
       - 의료기기
       - 항공·방산

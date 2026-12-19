@@ -150,7 +150,7 @@ def build_cases(items):
     tabs = f'<button class="on" data-v="all" aria-pressed="true">전체<b>{len(pub)}</b></button>' + "".join(
         f'<button data-v="{k}" aria-pressed="false">{v}<b>{sum(1 for d in pub if d["type"]==k)}</b></button>' for k, v, _ in TYPES) + \
         f'<button class="seil" data-v="seil" aria-pressed="false">★ 세일테크노 사례<b>{nseil}</b></button>'
-    inds = [i for i in ["전자·PCB", "2차전지", "의료기기", "제약", "물류", "항공·방산", "자동차", "플라스틱·사출", "정밀가공·금속", "연구·바이오", "식품·농업", "보석·소재", "일반 품질관리"] if any(d.get("industry") == i for d in pub)]
+    inds = [i for i in ["반도체·정밀가공", "전자·PCB", "2차전지", "의료기기", "제약", "물류", "항공·방산", "자동차", "플라스틱·사출", "정밀가공·금속", "연구·바이오", "식품·농업", "보석·소재", "일반 품질관리"] if any(d.get("industry") == i for d in pub)]
     makers = sorted({d.get("maker", "") for d in pub if d.get("maker")}, key=lambda m: (m != "세일테크노", m))
     chips = lambda arr: '<button class="on" data-v="all" aria-pressed="true">전체</button>' + "".join(f'<button data-v="{e(x)}" aria-pressed="false">{e(x)}</button>' for x in arr)
     grid = "".join(case_card(d, "", i >= 12) for i, d in enumerate(pub))
@@ -191,10 +191,10 @@ def build_cases(items):
         dl_ = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in info if v)
         links = ""
         if d.get("original_url"): links += f'<a class="btn btn-ghost" href="{e(d["original_url"])}" target="_blank" rel="noopener">원문 보기 (영문) ↗</a>'
-        if d.get("pdf"): links += f'<a class="btn btn-ghost" href="{e(d["pdf"])}" target="_blank" rel="noopener">원문 PDF ↗</a>'
+        if d.get("pdf"): links += f'<a class="btn btn-ghost" href="{img(root, d["pdf"]) if str(d["pdf"]).startswith("/") else e(d["pdf"])}" target="_blank" rel="noopener">{e(d.get("pdf_label") or "원문 PDF ↗")}</a>'
         links += '<a class="btn btn-primary" href="#">이 사례로 상담하기</a>'
-        src = "" if d["seil"] else f'<div class="cd-src">이 글은 {e(d.get("maker"))}의 원문을 ㈜세일테크노가 한국어로 요약·정리한 것입니다. 사진 출처: {e(d.get("maker"))}</div>'
-        cap = "" if d["seil"] or not d.get("image") else f'<div class="cd-cap">사진: {e(d.get("maker"))}</div>'
+        src = "" if d["seil"] or d.get("own") else f'<div class="cd-src">이 글은 {e(d.get("maker"))}의 원문을 ㈜세일테크노가 한국어로 요약·정리한 것입니다. 사진 출처: {e(d.get("maker"))}</div>'
+        cap = "" if d["seil"] or d.get("own") or not d.get("image") else f'<div class="cd-cap">사진: {e(d.get("maker"))}</div>'
         tags = f'<span class="t-{"seil" if d["seil"] else d["type"]}">{"세일테크노 사례" if d["seil"] else TLABEL[d["type"]]}</span>' + (f'<span>{e(d["industry"])}</span>' if d.get("industry") else "") + ('<span style="background:#ffb020;color:#3a2600">작성 예시</span>' if d.get("draft") else "")
         gal = "".join(f'<img loading="lazy" src="{img(root, g)}" alt="{e(d["title"])}">' for g in d.get("gallery") or [])
         gal = f'<div class="cd-gal">{gal}</div>' if gal else ""

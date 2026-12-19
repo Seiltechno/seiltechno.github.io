@@ -86,7 +86,7 @@ form.iq-f{background:#fff;border:1px solid var(--line);border-radius:18px;paddin
 .dl-search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-width:240px}
 .dl-search input{border:0;outline:0;font:inherit;font-size:14px;flex:1;min-width:0;background:transparent}
 .dl-list{list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:14px}
-.dl-row{display:grid;grid-template-columns:54px 1fr 150px 90px 110px 120px;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dl-row{display:grid;grid-template-columns:54px 1fr 150px 90px 110px 120px;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.dl-btns{display:flex;flex-direction:column;gap:6px}.dl-btns .btn{white-space:nowrap}
 .dl-row:last-child{border-bottom:0}.dl-row[hidden]{display:none}.dl-row:hover{background:#f9fbfd}
 .dl-ic{width:44px;height:52px;border-radius:8px;background:#fdecec;color:#c43d3d;font-size:11px;font-weight:800;display:grid;place-items:center;position:relative}
 .dl-ic.pres{background:#e8f0fe;color:#1f5fd6;font-size:9.5px;letter-spacing:.02em}
@@ -106,7 +106,7 @@ form.iq-f{background:#fff;border:1px solid var(--line);border-radius:18px;paddin
 .loc-card dl{display:grid;grid-template-columns:72px 1fr;gap:12px 10px;margin:20px 0;font-size:15px}.loc-card dt{color:var(--sub)}.loc-card dd{font-weight:700}
 .loc-card .maps{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:900px){.iq{grid-template-columns:1fr}.iq-side{position:static}form.iq-f{grid-template-columns:1fr;padding:20px}.sm-steps{grid-template-columns:1fr 1fr}.sm-steps li:after{display:none}.sm-ship{grid-template-columns:1fr}
-.dl-row{grid-template-columns:44px 1fr;gap:6px 14px}.dl-row .dl-kind,.dl-row .meta{grid-column:2}.dl-row .meta{display:inline}.dl-row .btn{grid-column:1/-1}.dl-search{margin-left:0;width:100%}.loc{grid-template-columns:1fr}.loc-map{min-height:300px}}
+.dl-row{grid-template-columns:44px 1fr;gap:6px 14px}.dl-row .dl-kind,.dl-row .meta{grid-column:2}.dl-row .meta{display:inline}.dl-row .btn{grid-column:1/-1}.dl-row .dl-btns{grid-column:1/-1;flex-direction:row}.dl-row .dl-btns .btn{flex:1}.dl-search{margin-left:0;width:100%}.loc{grid-template-columns:1fr}.loc-map{min-height:300px}}
 """
 SUP_ICONS = {
  "inquiry": '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
@@ -170,7 +170,7 @@ def build_support(items):
                  f'<span class="meta">{fsize(d["size"]) if d["size"] else (e(d["size_text"]) or "외부 링크")}</span><span class="meta">{e(d["date"].replace("-", "."))}</span>'
                  + (f'<a class="btn btn-primary" href="{e(d["url"])}">내려받기 ↓</a></li>' if d.get("direct") else
                     (f'<a class="btn btn-primary" href="{e(d["url"])}" target="_blank" rel="noopener">발표 열기 ↗</a></li>' if d["kind"] == "presentations" else f'<a class="btn btn-ghost" href="{e(d["url"])}" target="_blank" rel="noopener">열기 ↗</a></li>') if d["url"] and not d["file"] else
-                    (f'<a class="btn btn-primary" href="{img(root, "/assets/downloads/" + d["file"])}" target="_blank" rel="noopener">발표 열기 ↗</a></li>' if d["kind"] == "presentations" else   # 프리젠테이션 PDF는 브라우저에서 바로 열기
+                    (f'<span class="dl-btns"><a class="btn btn-primary" href="{img(root, "/assets/downloads/" + d["file"])}" target="_blank" rel="noopener">발표 열기 ↗</a><a class="btn btn-ghost" href="{img(root, "/assets/downloads/" + d["file"])}" download>내려받기 ↓</a></span></li>' if d["kind"] == "presentations" else   # 프리젠테이션 PDF는 브라우저에서 바로 열기
                     f'<a class="btn btn-ghost" href="{img(root, "/assets/downloads/" + d["file"])}" target="_blank" rel="noopener" download>내려받기 ↓</a></li>')))
     downloads = f"""<section class="sp-sec" id="downloads"><div class="wrap"><div class="sp-h"><div><div class="eb">03 · DOWNLOADS</div><h2>자료실</h2><p>제품 브로셔, 데이터시트, 사용설명서를 내려받으실 수 있습니다. 프리젠테이션은 인터넷만 되면 어디서든 브라우저로 바로 발표할 수 있습니다.</p></div></div>
 <div class="dl-bar"><div class="dl-chips" id="dlF" role="group" aria-label="자료 종류">{kchips}</div><label class="dl-search"><span aria-hidden="true">🔍</span><input id="dlQ" type="search" placeholder="제품명·자료 이름 검색" aria-label="자료 검색"></label></div>
