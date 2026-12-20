@@ -143,6 +143,15 @@ specs:
   <figcaption>PCB 홀 측정 예시. 홀마다 지름을 측정하고 공차 판정 결과를 표로 함께 보여 줍니다.</figcaption></figure>
 </div></section>
 
+<section class="cx-sec alt" id="video"><div class="wrap">
+ <style>.cx-video{max-width:1000px}.cx-video video{width:100%;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#0b1a2e;display:block}</style>
+ <div class="cx-head"><div class="cx-kick">Software video</div><h2>하이브리드 소프트웨어 - 홀링크(Hole link) 소개</h2><p>홀 순서 지도에서 홀별 OK/NG를 확인하고, 검사 결과를 고객 양식의 성적서(Excel)로 정리하는 과정을 영상으로 보여 드립니다.</p></div>
+ <figure class="cx-fig cx-video"><video controls playsinline preload="metadata" poster="{{IMG}}/assets/img/products/hybrid/holelink-intro-poster.jpg">
+  <source src="{{IMG}}/assets/img/products/hybrid/holelink-intro.mp4" type="video/mp4">
+  브라우저가 영상 재생을 지원하지 않습니다.</video>
+  <figcaption>재생 시간 1분 16초 · 소리가 있습니다.</figcaption></figure>
+</div></section>
+
 <section class="cx-cta"><div class="wrap">
  <div><h2>우리 제품도 한 번에 측정·검사가 될까요?</h2><p>샘플을 보내주시면 측정과 외관 검사를 함께 적용한 결과를 보여드립니다.</p></div>
  <div class="cx-btns"><a class="btn btn-mint" href="#">샘플 테스트 의뢰</a><a class="btn btn-ghost" href="#">데모 문의</a><span class="cx-soon">카탈로그 다운로드 · 자료 준비 중</span></div>
